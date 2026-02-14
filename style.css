@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9ca0 0%, #c02fb4b7 100%);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.envelope-lid {
+    position: absolute;
+    top: 0;
+    border-top: 115px solid #fa5472;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-bottom: 0 solid transparent;
+    transform-origin: top center;
+    z-index: 4;
+}
+.valentines-card {
+    width: 250px;
+    height: 200px;
+    background: #ffffff;
+    position: relative;
+    cursor: pointer;
+    margin: 20px;
+    border-radius: 5px;
+    padding: 7px;
+    position: absolute;
+    z-index: 2;
+    text-align: justify;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+.envelope1 {
+    width: 280px;
+    height: 230px;
+    background: #fa5472;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+.envelope2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-top: 115px solid transparent;
+    border-left: 140px solid #ff7d95;
+    border-right: 0 solid transparent;
+    border-bottom: 115px solid transparent;
+    z-index: 4;
+}
+.envelope3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-top: 230px solid transparent;
+    border-left: 0 solid transparent;
+    border-right: 280px solid #fc6984;
+    border-bottom: 0 solid transparent;
+    z-index: 4;
+}
+.open {
+    animation: openEnvelope 1s forwards;
+    z-index: 1;
+}
+.close {
+    animation: closeEnvelope 1s forwards !important;
+}
+.show {
+    animation: showMessage 1s forwards;
+}
+.hide {
+    animation: hideMessage 1s forwards !important;
+}
+.hearts {
+    position: absolute;
+    font-size: 24px;
+    animation: floatHeart 3s linear infinite;
+    z-index: 3;
+}
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-500px);
+        opacity: 0;
+    }
+}
+@keyframes openEnvelope {
+    0% {
+        transform: rotateX(0);
+    }
+    100% {
+        transform: rotateX(180deg);
+    }
+}
+@keyframes showMessage {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-190px);
+    }
+}
+@keyframes closeEnvelope {
+    0% {
+        transform: rotateX(180deg);
+    }
+    100% {
+        transform: rotateX(0);
+    }
+}
+@keyframes hideMessage {
+    0% {
+        transform: translateY(-190px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
